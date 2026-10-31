@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLust</title>
+</head>
+<body>
+    <h3>Edit Your Listing</h3>
+
+    <form action="/listings/<%= needed._id %>?_method=PUT" method="POST">
+        <input type="text" name="needed[title]" value="<%=needed.title%>">
+        <br><br>
+        <textarea name="needed[description]" rows="10" cols="20"> <%=needed.description%></textarea>
+        <br><br>
+        <!-- <input type="text" name="needed[url]" value="<%=needed.url%>">
+        <br><br> -->
+        <input type="text" name="needed[image]" value="<%=needed.image.url%>">
+        <br><br>
+        <input type="text" name="needed[price]" value="<%=needed.price%>">
+        <br><br>
+        <input type="text" name="needed[location]" value="<%=needed.location%>">
+        <br><br>
+        <input type="text" name="needed[country]" value="<%=needed.country%>">
+        <br><br>
+        <button>Save Changes</button>
+
+        <form action="/listings">
+            <button>Back to Home Page</button>
+        </form>
+    </form>
+</body>
+</html>
