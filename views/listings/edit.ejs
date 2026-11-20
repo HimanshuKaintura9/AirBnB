@@ -1,33 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WanderLust</title>
-</head>
+<% layout("/layouts/boilerPlate.ejs") %>
 <body>
-    <h3>Edit Your Listing</h3>
+    <div class="row">
+        <div class="col-8 offset-2">
 
-    <form action="/listings/<%= needed._id %>?_method=PUT" method="POST">
-        <input type="text" name="needed[title]" value="<%=needed.title%>">
-        <br><br>
-        <textarea name="needed[description]" rows="10" cols="20"> <%=needed.description%></textarea>
-        <br><br>
-        <!-- <input type="text" name="needed[url]" value="<%=needed.url%>">
-        <br><br> -->
-        <input type="text" name="needed[image]" value="<%=needed.image.url%>">
-        <br><br>
-        <input type="text" name="needed[price]" value="<%=needed.price%>">
-        <br><br>
-        <input type="text" name="needed[location]" value="<%=needed.location%>">
-        <br><br>
-        <input type="text" name="needed[country]" value="<%=needed.country%>">
-        <br><br>
-        <button>Save Changes</button>
+        <h3>Edit Your Listing</h3>
+        <form action="/listings/<%= needed._id%>?_method=PUT" method="POST">
 
-        <form action="/listings">
-            <button>Back to Home Page</button>
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" name="needed[title]" class="form-control" value="<%=needed.title%>">
+            </div>
+
+            
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea name="needed[description]" class="form-control"><%=needed.description%></textarea>
+            </div>
+            
+            <div class="mb-3">
+                <label for="url" class="form-label">Image Link</label>
+                <input type="text" id="image"  name="needed[image]" class="form-control"  value="<%=needed.image%>">
+                    
+            </div>
+            
+            
+            
+            <div class="row">
+                <div class="mb-3 col-4">
+                    <label for="price" class="form-label">Price</label>
+                    <input type="text" name="needed[price]" class="form-control" value="<%=needed.price%>">
+                </div>
+
+                <div class="mb-3 col-8">
+                    <label for="country" class="form-label">Country</label>
+                    <input type="text" name="needed[country]" class="form-control" value="<%=needed.country%>">
+                </div>
+            </div>
+            
+            
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" name="needed[location]" class="form-control" value="<%=needed.location%>">
+            </div>
+            
+            <button class="btn savebtn">Save Changes</button>
+
+            <form action="/listings">
+                <button class="btn btn-dark">Back to Home Page</button>
+            </form>
         </form>
-    </form>
+        </div>
+    </div>
 </body>
-</html>

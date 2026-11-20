@@ -8,12 +8,15 @@ const Listing = require("./models/listing.js");
 const MONGO_URL = 'mongodb://127.0.0.1:27017/wanderlust';
 const path = require('path');
 const methodOverride = require("method-override");
+const ejsMate = require("ejs-mate");
 
 //     ----- SETUPS -------
 app.set("view engine" , "ejs");
 app.set("views", path.join(__dirname , "views"));
 app.use(express.urlencoded({extended : true}));
 app.use(methodOverride("_method"));
+app.engine('ejs',ejsMate);
+app.use(express.static(path.join(__dirname,"/public")));
 
 //      ----- MONGOOSE -----
 async function main() {
@@ -30,9 +33,15 @@ app.listen(port , ()=>{
     console.log("app is listening on port : 8080");
 })
 //     ------- ROOT --------
-app.get("/" ,(req,res) =>{
-    res.send("This is root!!");
-})
+// ------- ROOT ROUTE --------
+app.get("/", (req, res) => {
+    res.send(`
+        <h1>This is root!!</h1>
+        <a href="/listings">
+            Go to Main Content
+        </a>
+    `);
+});
 
 //     ------- INDEX ROUTE --------
 app.get("/listings" ,async (req,res) => {
@@ -71,9 +80,11 @@ app.get("/listings/:id" ,async (req,res) => {
 })
 
 // -----  EDIT ROUTE -------
-app.get("/listing/:id/edit" ,async (req,res) =>{
+app.get("/listings/:id/edit" ,async (req,res) =>{
     let {id} = req.params;
     const needed = await Listing.findById(id);
+        // console.log(needed.image);
+        // console.log(needed.image.url);
     res.render("listings/edit.ejs",{needed});
 })
 // ---- UPDATE ROUTE ------

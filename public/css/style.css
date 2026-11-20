@@ -1,0 +1,156 @@
+body {
+    background-color: #fff;
+    color: #222; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container{
+    flex : 1;
+}
+
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-airbnb{
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link{
+    color: #222 !important;
+}
+.f-info-links a {
+    text-decoration: none;
+    color: #222;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-links {
+    margin-top: 10px;
+}
+
+.f-info {
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-direction: column;
+}
+
+.add-btn{
+    background-color: #fe424d ;
+    border: none !important;
+}
+
+.add-btn:hover{
+    background-color: #c53d46
+}
+
+.savebtn{
+    background-color: #fe424d;
+    border: none !important;
+}
+
+.savebtn:hover{
+    background-color: #c53d46
+}
+
+.show_img{
+    height: 30vh;
+
+}
+
+.btns{
+    display: flex;
+}
+
+.edit-btn{
+    background-color: #fe424d;
+    border: none !important;
+}
+
+.edit-btn:hover{
+    background-color: #d10714
+}
+
+.delete-btn{
+    background-color: #dc0707;
+    border: none !important;
+}
+
+.delete-btn:hover{
+    background-color:  #ef2331;
+    border: none !important;
+}
+
+.show-card{
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.listings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+}
+
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    min-width: 0;
+}
+
+.listing-card {
+    width: 100%;
+}
+
+.listing-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+}
+
+.listing-info {
+    padding-top: 8px;
+}
+
+.listing-title {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+}
+
+.listing-price {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+}
+
+.listing-link:hover .listing-img {
+    filter: brightness(0.95);
+}
+
+/* Responsive layout */
+@media (max-width: 992px) {
+    .listings-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .listings-grid {
+        grid-template-columns: 1fr;
+    }
+}

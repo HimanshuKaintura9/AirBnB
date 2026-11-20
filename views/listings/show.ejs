@@ -1,29 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wander Lust</title>
-</head>
-<body>
-    <h3>Listing Details : </h3>
-    <form action="/listings">
-        <button>Back to Home Page</button>
-    </form>
-    <ul>
-        <li><h4>TITLE</h4><%= needed.title %></li>
-        <li><h4>DESCRIPTION</h4><%= needed.description %></li>
-        <li><h4>PRICE</h4>&#x20B9 <%= needed.price.toLocaleString("en-IN") %></li>
-        <li><H4>LOCATION</H4><%= needed.location %></li>
-        <li><H4>COUNTRY</H4><%= needed.country %></li>
-        
-    </ul>
-    <form action="/listing/<%=needed._id%>/edit">
-        <button>Edit Listing</button>
-    </form>
-    <br>
-    <form method="POST" action="/listings/<%=needed._id%>?_method=DELETE">
-        <button>Delete Listing</button>
-    </form>
-</body>
-</html>
+
+<% layout("/layouts/boilerPlate.ejs") %>
+
+<div class="container mt-3">
+
+    <div class="row">
+        <div class="col-8 offset-2">
+            <h3>Listing Details:</h3>
+
+            <div class="card show-card">
+                <img src="<%= needed.image %>"
+                     class="card-img-top show_img"
+                     alt="listing_image">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        <%= needed.title %>
+                    </h5>
+
+                    <p class="card-text">
+                        <%= needed.description %>
+                    </p>
+
+                    <p>
+                        &#8377;<%= needed.price.toLocaleString("en-IN") %>
+                    </p>
+
+                    <p>
+                        <%= needed.location %>
+                        <br>
+                        <%= needed.country %>
+                    </p>
+
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex gap-3 mt-3 flex-wrap">
+
+                <a href="/listings/<%= needed._id %>/edit"
+                   class="btn btn-dark">
+                    Edit Listing
+                </a>
+
+                <form action="/listings/<%= needed._id %>?_method=DELETE"
+                      method="POST">
+
+                    <button class="btn btn-danger">
+                        Delete Listing
+                    </button>
+
+                </form>
+
+                <a href="/listings"
+                   class="btn btn-outline-dark">
+                    Back to Listings
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

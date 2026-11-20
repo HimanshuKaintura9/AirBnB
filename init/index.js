@@ -2,25 +2,26 @@ const mongoose = require('mongoose');
 const initData = require("./data.js");
 const Listing = require('../models/listing.js');
 
-
 const MONGO_URL = 'mongodb://127.0.0.1:27017/wanderlust';
 
-main().then(()=>{
-    console.log("connection with mongo is formed");
-}).catch((err)=>{
-    console.log(err);
-});
-
 async function main() {
-  await mongoose.connect(MONGO_URL);
+    await mongoose.connect(MONGO_URL);
+    console.log("Connection with MongoDB is formed");
+
+    await initDB();
+
+    await mongoose.connection.close();
 }
-
-
 
 const initDB = async () => {
-    await Listing.deleteMany({})
-    await Listing.insertMany(initData.data);
-    console.log("Data was Initialised");
-}
+    await Listing.deleteMany({});
+    console.log("Old listings deleted");
 
-initDB();
+    await Listing.insertMany(initData.data);
+    console.log("New data was initialised");
+};
+
+main().catch(async (err) => {
+    console.log(err);
+    await mongoose.connection.close();
+});
