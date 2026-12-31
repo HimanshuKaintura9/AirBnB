@@ -1,49 +1,53 @@
 <% layout("/layouts/boilerPlate.ejs") %>
-<body>
-    
     <div class="row">
         
     <div class="col-8 offset-2">
-    <form action="/listings" method="POST">
+    <form action="/listings" method="POST" novalidate class="needs-validation">
         <h3>Create a new Listing</h3>
         <div class="mb-3">
             <label for="title" class="form-label">Title</label>
-            <input type="text" name="title" placeholder="Enter Title" class="form-control">
+            <input id="title" type="text" name="listing[title]" placeholder="Enter Title" required class="form-control">
+            <div class="invalid-feedback">Please enter a title.</div>
+            <div class="valid-feedback">Looks Good!</div>
         </div>
             
         <div class="mb-3">
             <label for="description" class="form-label">Description</label>
-            <textarea name="description" placeholder="Enter Description" class="form-control"></textarea>
+            <textarea id="description" name="listing[description]" placeholder="Enter Description" required class="form-control"></textarea>
+            <div class="invalid-feedback">Please enter a description.</div>
+            <div class="valid-feedback">Looks Good!</div>
         </div>
         
         <div class="mb-3 ">
             <label for="url" class="form-label">Image Link</label>
-            <input type="text" name="url" placeholder="Enter URL" class="form-control">
+            <input id="url" type="text" name="listing[image][url]" placeholder="Enter URL"  class="form-control">
+            <div class="invalid-feedback">Please enter an image link.</div>
+            <div class="valid-feedback">Looks Good!</div>
         </div>
         
         <div class="row">
             <div class="mb-3 col-4">
                 <label for="price" class="form-label">Price</label>
-                <input type="number" name="price" placeholder="Enter price" class="form-control">
+                <input id="price" type="text" name="listing[price]" placeholder="Enter price" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required class="form-control price-input">
+                <div class="invalid-feedback">Please enter a price.</div>
+                <div class="valid-feedback">Looks Good!</div>
             </div>
 
             <div class="mb-3 col-8">
                 <label for="country" class="form-label">Country</label>
-                <input type="text" name="country" placeholder="Enter country " class="form-control">
+                <input type="text" id="country" name="listing[country]" required placeholder="Enter country " class="form-control">
+                <div class="invalid-feedback">Please enter a country.</div>
+                <div class="valid-feedback">Looks Good!</div>
             </div>
 
         </div>
-        
-
         <div class="mb-3">
             <label for="location" class="form-label">Location</label>
-            <input type="text" name="location" placeholder="Enter location" class="form-control">
+            <input type="text" id="location" required name="listing[location]" placeholder="Enter location" class="form-control">
+            <div class="invalid-feedback">Please enter a location.</div>
+            <div class="valid-feedback">Looks Good!</div>
         </div>
-
- 
-        
-
-        <button class="btn btn-dark add-btn">SUMBIT DATA</button>
+        <button class="btn btn-dark add-btn">SUBMIT DATA</button>
         <br>
         <br>
     </form>
@@ -52,6 +56,5 @@
             <button class="btn btn-dark">Back to Home Page</button>
         </form>
         <br>
-</body>
 </div>
 </div>

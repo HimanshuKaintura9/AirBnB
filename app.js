@@ -9,7 +9,10 @@ const MONGO_URL = 'mongodb://127.0.0.1:27017/wanderlust';
 const path = require('path');
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
-
+const wrapAsync = require("./util/wrapAsync.js");
+const ExpressError = require("./util/ExpressError.js");
+const { listingSchema } = require("./schema.js");
+const Reviews = require("./models/reviews.js"); 
 //     ----- SETUPS -------
 app.set("view engine" , "ejs");
 app.set("views", path.join(__dirname , "views"));
@@ -56,26 +59,24 @@ app.get("/listings/new", (req,res) => {
 })
 
 //  ------ CREATE ROUTE ------
-app.post("/listings", async (req,res) =>{
-    let {title,description,image,url,price,location,country} = req.body;
-    let newListing = new Listing({
-        title: title,
-        description: description,
-        image: image,
-        url: url,
-        price: price,
-        location: location,
-        country: country
-    });
+app.post("/listings", wrapAsync(async (req,res,next) =>{
+    const { error } = listingSchema.validate(req.body);
+    if (error) {
+        throw new ExpressError(400, error.details[0].message);
+    }
+
+    const { listing } = req.body;
+    let newListing = new Listing(listing);
 
     await newListing.save();
     res.redirect("/listings");
-})
-
+    })
+);
+    
 // ------ SHOW ROUTE -----
 app.get("/listings/:id" ,async (req,res) => {
     let {id} = req.params;
-    const needed = await Listing.findById(id);
+    const needed = await Listing.findById(id).populate("reviews");
     res.render("listings/show.ejs",{needed});
 })
 
@@ -83,8 +84,6 @@ app.get("/listings/:id" ,async (req,res) => {
 app.get("/listings/:id/edit" ,async (req,res) =>{
     let {id} = req.params;
     const needed = await Listing.findById(id);
-        // console.log(needed.image);
-        // console.log(needed.image.url);
     res.render("listings/edit.ejs",{needed});
 })
 // ---- UPDATE ROUTE ------
@@ -95,10 +94,51 @@ app.put("/listings/:id" ,async (req,res) => {
 })
 
 //  ----- DELETE ROUTE ------
-app.delete("/listings/:id" ,async (req,res) =>{
-    let {id} = req.params;
-    let deletedListing = await Listing.findByIdAndDelete(id);
-    console.log(deletedListing);
+app.delete("/listings/:id", wrapAsync(async (req, res) => {
+    const deletedListing = await Listing.findByIdAndDelete(req.params.id);
+    if (!deletedListing) {
+        throw new ExpressError(404, "Listing not found");
+    }
+
     res.redirect("/listings");
+}));
+
+
+
+//  -----  REVIEWS ROUTE  -------
+
+app.post("/listings/:id/reviews",wrapAsync(async(req,res)=>{
+    let listing = await Listing.findById(req.params.id);
+    let newReview = new Reviews(req.body.review);
+
+    listing.reviews.push(newReview);
+
+    await newReview.save();
+    await listing.save();
+    console.log("New Review Saved");
+    res.redirect(`/listings/${listing._id}`);
+}));
+
+
+
+//    -----    DELETE REVIEW ROUTE -----
+
+    app.delete("/listings/:id/reviews/:reviewId",wrapAsync(async(req,res)=>{
+        let {id,reviewId} = req.params;
+        await Listing.findByIdAndUpdate(id,{$pull : {Reviews : reviewId}});
+        await Reviews.findByIdAndDelete(reviewId)
+        res.redirect(`/listings/${id}`);
+    }))
+
+
+
+/// -------- ERROR HANDLERS AT THE END -----------
+app.use((req, res) => {
+    res.status(404).render("error.ejs", {message: "Page Not Found!"});
+});
+
+app.use((err,req,res,next)=>{
+    let{statusCode = 500 ,message = "Something Went Wrong !!"} = err;
+    res.status(statusCode).render("error.ejs",{message});
 })
 

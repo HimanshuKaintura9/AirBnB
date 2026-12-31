@@ -2,64 +2,83 @@
 <% layout("/layouts/boilerPlate.ejs") %>
 
 <div class="container mt-3">
-
     <div class="row">
         <div class="col-8 offset-2">
-            <h3>Listing Details:</h3>
+
+            <h3><%= needed.title %></h3>
 
             <div class="card show-card">
-                <img src="<%= needed.image %>"
-                     class="card-img-top show_img"
-                     alt="listing_image">
+                <img src="<%= needed.image %>" class="card-img-top show_img" alt="listing">
 
                 <div class="card-body">
-
-                    <h5 class="card-title">
-                        <%= needed.title %>
-                    </h5>
-
-                    <p class="card-text">
-                        <%= needed.description %>
-                    </p>
-
-                    <p>
-                        &#8377;<%= needed.price.toLocaleString("en-IN") %>
-                    </p>
-
-                    <p>
-                        <%= needed.location %>
-                        <br>
-                        <%= needed.country %>
-                    </p>
-
+                    <p><%= needed.description %></p>
+                    <p>&#8377;<%= needed.price.toLocaleString("en-IN") %></p>
+                    <p><%= needed.location %>, <%= needed.country %></p>
                 </div>
             </div>
 
-            <!-- Action Buttons -->
-            <div class="d-flex gap-3 mt-3 flex-wrap">
+            <div class="d-flex gap-3 mt-3">
+                <a href="/listings/<%= needed._id %>/edit" class="btn btn-dark">Edit</a>
 
-                <a href="/listings/<%= needed._id %>/edit"
-                   class="btn btn-dark">
-                    Edit Listing
-                </a>
-
-                <form action="/listings/<%= needed._id %>?_method=DELETE"
-                      method="POST">
-
-                    <button class="btn btn-danger">
-                        Delete Listing
-                    </button>
-
+                <form action="/listings/<%= needed._id %>?_method=DELETE" method="POST">
+                    <button class="btn btn-danger">Delete</button>
                 </form>
 
-                <a href="/listings"
-                   class="btn btn-outline-dark">
-                    Back to Listings
-                </a>
-
+                <a href="/listings" class="btn btn-outline-dark">Back</a>
             </div>
+
+            <hr>
+
+            <div col-8 offset-2>
+                <h4>Leave a Review</h4>
+
+                <form action="/listings/<%=needed._id%>/reviews"  method="POST" novalidate class = "mb-3 needs-validation">
+                    <div class="mb-3">
+                        <label for="rating" class="form-label">Rating</label>
+                        <input type="range" class="form-range" min="1" max="5" id="rating" name="review[rating]">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="comment" class="form-label">Comment</label>
+                        <textarea
+                        class="form-control"
+                        name="review[comment]"
+                        id="comment"
+                        rows="3"
+                        required
+                        ></textarea>
+                        <div class="invalid-feedback">Please Enter Some Valid Comments for the Reviews</div>
+                    </div>
+
+                    <button class="btn btn-outline-dark">Submit</button>
+                </form>
+
+                <h4> All Reviews </h4>
+                <% if (needed.reviews.length === 0) { %>
+                    <p>No reviews yet.</p>
+                <% } else { %>
+                    <div class="row">
+                        <% needed.reviews.forEach((review) => { %>
+                            <div class="col-md-6 mb-3">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5>Bruce Wayne</h5>
+                                        <p class="card-text"><%= review.comment %></p>
+                                        <p class="card-title">Rating: <%= review.rating %>/5</p>
+                                        <form action="/listings/<%=needed._id%>/reviews/<%=review._id%>?_method=DELETE" method="POST">
+                                            <button class="btn btn-sm btn-dark">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            
+                        <% }) %>
+                    </div>
+                <% } %>
+            </div>
+            
 
         </div>
     </div>
-
 </div>

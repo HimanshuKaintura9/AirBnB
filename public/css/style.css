@@ -11,8 +11,20 @@ body {
 }
 
 .navbar{
-    height: 5rem;
+    min-height: 5rem;
     background-color: white;
+}
+
+.add-listing-link {
+    background-color: #fff1f2;
+    border: 1px solid #fe424d;
+    color: #fe424d;
+}
+
+.add-listing-link:hover {
+    background-color: #fe424d;
+    border-color: #fe424d;
+    color: white;
 }
 
 .fa-airbnb{
